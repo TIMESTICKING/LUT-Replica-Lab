@@ -4,13 +4,13 @@
 
 ## LUT 列表
 
-| LUT | 适合的底图 | 输入和输出色彩空间 |
-| --- | --- | --- |
-| [SkySmooth 原版](luts/nikon-z-series-hasselblad-skysmooth/SkySmooth.cube) | Nikon Z30、Z50、Z fc 的标准风格照片，推荐先在日光场景试用 | sRGB Gamma → sRGB Gamma |
+| LUT | 机内使用 | 电脑端 Python 批处理 | 适合的底图 | 输入和输出色彩空间 |
+| --- | --- | --- | --- | --- |
+| z30/z50/zfc to HNCS | [LUT01.YF4](luts/nikon-z30-z50-zfc-hasselblad/LUT01.YF4)，用于装有 WonderLantern 的 Nikon Z30 | [forPCuse.cube](luts/nikon-z30-z50-zfc-hasselblad/forPCuse.cube)，供 `apply_lut.py` 读取 | Nikon Z30、Z50、Z fc 的标准风格照片，推荐先在日光场景试用 | sRGB Gamma → sRGB Gamma |
 
-## SkySmooth · Nikon Z30 / Z50 / Z fc 的哈苏风格仿色
+## z30/z50/zfc to HNCS
 
-这一版从日光下成对的 Nikon 和 Hasselblad 样片里学出颜色和影调，导出为 65³ 的 `.cube`。这里收录的是我最后选用的原版 SkySmooth，保留拟合出来的影调。三款 Nikon 用的是同一款 20.9 MP DX 传感器，所以我把这套 LUT 用于这三款机型。实际效果也取决于机内设置、白平衡和显影流程。[Nikon Z30 发布说明](https://www.nikon.com/company/news/2022/0629_mirrorless_01/) · [Imaging Resource 机型对照](https://www.imaging-resource.com/cameras/nikon-z-30-review/)
+这套 LUT 从日光下成对的 Nikon 和 Hasselblad 样片里学习色彩和影调，导出为 65³ 的 `.cube`，保留拟合得到的影调。三款 Nikon 用的是同一款 20.9 MP DX 传感器，所以我把这套 LUT 用于这三款机型。实际效果也取决于机内设置、白平衡和显影流程。[Nikon Z30 发布说明](https://www.nikon.com/company/news/2022/0629_mirrorless_01/) · [Imaging Resource 机型对照](https://www.imaging-resource.com/cameras/nikon-z-30-review/)
 
 ### 机内怎么设
 
@@ -57,7 +57,7 @@ Windows PowerShell 可以用 `py -m venv .venv` 创建环境，再运行 `.\.ven
 python apply_lut.py "/你的照片文件夹/Nikon 原图"
 ```
 
-默认用上面列出的 **SkySmooth 原版**。处理当前文件夹这一层的 JPEG 和 8 位 PNG，输出到该文件夹里的 `lut_output/`，保持原图尺寸。脚本会按图片内嵌的 ICC 转成 sRGB 后应用 LUT，并给成片嵌入 sRGB ICC。没有 ICC 的 RGB 和灰阶图像按 sRGB 读入。已有的同名成片会跳过。要另出一版，可以指定不同的输出目录。
+电脑端脚本默认读取 **z30/z50/zfc to HNCS** 的 `forPCuse.cube`。处理当前文件夹这一层的 JPEG 和 8 位 PNG，输出到该文件夹里的 `lut_output/`，保持原图尺寸。脚本会按图片内嵌的 ICC 转成 sRGB 后应用 LUT，并给成片嵌入 sRGB ICC。没有 ICC 的 RGB 和灰阶图像按 sRGB 读入。已有的同名成片会跳过。要另出一版，可以指定不同的输出目录。
 
 ```bash
 python apply_lut.py "/你的照片文件夹/Nikon 原图" \

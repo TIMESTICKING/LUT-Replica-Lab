@@ -10,7 +10,7 @@ from PIL import Image, ImageCms, ImageOps
 from scipy.interpolate import RegularGridInterpolator
 
 
-DEFAULT_LUT = Path(__file__).resolve().parent / "luts" / "nikon-z-series-hasselblad-skysmooth" / "SkySmooth.cube"
+DEFAULT_LUT = Path(__file__).resolve().parent / "luts" / "nikon-z30-z50-zfc-hasselblad" / "forPCuse.cube"
 FORMATS = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG"}
 UNIT_DOMAIN = {
     "DOMAIN_MIN": [0.0, 0.0, 0.0],
@@ -135,7 +135,7 @@ def apply_image(source, destination, interpolate, srgb):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input_dir", type=Path, help="包含 JPG、JPEG 或 PNG 的图片文件夹")
-    parser.add_argument("--lut", type=Path, default=DEFAULT_LUT, help="sRGB Gamma 3D Cube 文件，默认使用 SkySmooth")
+    parser.add_argument("--lut", type=Path, default=DEFAULT_LUT, help="sRGB Gamma 3D Cube 文件，默认使用 z30/z50/zfc to HNCS")
     parser.add_argument("--output-dir", type=Path, help="输出目录，默认是输入目录下的 lut_output")
     args = parser.parse_args()
 
