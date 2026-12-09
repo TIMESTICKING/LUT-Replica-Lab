@@ -2,12 +2,21 @@
 
 用成对照片拟合相机的色彩和影调，然后把结果导出成 3D LUT。每套 LUT 都放在 `luts/` 下的独立目录里，并在这里标明它适合什么底图。批量脚本也可以用来套自己的 LUT。
 
+## 更新日志
+
+### 2026-12-09 · 日光版 HNCS（LUT01）
+
+- 修正了天空从深蓝到亮蓝时过渡生硬、亮蓝偏青的问题。蓝色更纯净，渐变更自然。
+- 改善了肤色和脸部明暗层次的还原。日光人像和风景可以使用同一套 LUT。
+- 修正了旧版过于压暗的影调。按场景正常曝光即可，套用 LUT 无需再固定增加 +0.7 EV。建议使用**亮部重点测光（高光保护）**，尤其是画面里有白云、浅色衣物或水面反光时。
+- 二号 LUT 是暖黄光暗光版，目前仍有色彩过渡问题，**暂不建议使用**。
+
 ## LUT 列表
 
 | LUT | 机内使用 | 电脑端 Python 批处理 | 适合的底图 | 输入和输出色彩空间 |
 | --- | --- | --- | --- | --- |
-| z30/z50/zfc to HNCS | [LUT01.YF4](luts/nikon-z30-z50-zfc-hasselblad/LUT01.YF4)，用于装有 WonderLantern 的 Nikon Z30 | [forPCuse.cube](luts/nikon-z30-z50-zfc-hasselblad/forPCuse.cube)，供 `apply_lut.py` 读取 | Nikon Z30、Z50、Z fc 的标准风格照片，推荐先在日光场景试用 | sRGB Gamma → sRGB Gamma |
-| z30/z50/zfc to HNCS 暗光版 | [LUT02.YF4](luts/nikon-z30-z50-zfc-hasselblad-low-light/LUT02.YF4)，用于装有 WonderLantern 的 Nikon Z30 | [forPCuse.cube](luts/nikon-z30-z50-zfc-hasselblad-low-light/forPCuse.cube)，供 `apply_lut.py` 读取 | Nikon Z30、Z50、Z fc 的标准风格暗光照片，适合画面里有暖黄色光源的场景 | sRGB Gamma → sRGB Gamma |
+| z30/z50/zfc to HNCS | [LUT01.YF4](luts/nikon-z30-z50-zfc-hasselblad/LUT01.YF4)，用于装有 WonderLantern 的 Nikon Z30 | [forPCuse.cube](luts/nikon-z30-z50-zfc-hasselblad/forPCuse.cube)，供 `apply_lut.py` 读取 | Nikon Z30、Z50、Z fc 以标准风格拍摄的日光人像与风景 | sRGB Gamma → sRGB Gamma |
+| z30/z50/zfc to HNCS 暗光版 | [LUT02.YF4](luts/nikon-z30-z50-zfc-hasselblad-yelowLow-light/LUT02.YF4)，用于装有 WonderLantern 的 Nikon Z30 | [forPCuse.cube](luts/nikon-z30-z50-zfc-hasselblad-yelowLow-light/forPCuse.cube)，供 `apply_lut.py` 读取 | Nikon Z30、Z50、Z fc 的暖黄光暗光场景，**暂不建议使用** | sRGB Gamma → sRGB Gamma |
 
 ## z30/z50/zfc to HNCS
 
@@ -24,32 +33,36 @@
 
 拟合时用的是这样的标准风格底图。拍 JPEG 可以直接套用。如果拍 NEF，在 NX Studio 等软件中沿用机型的标准风格和上述设置，先导出到 sRGB，再套 LUT。其他软件导入时，输入和输出都选 sRGB，使用带 sRGB 编码的图像。[尼康优化校准说明](https://onlinemanual.nikonimglib.com/z30/zh-cn/09-03-11.html) · [尼康色彩空间说明](https://onlinemanual.nikonimglib.com/z30/en/09-03-13.html)
 
+### 机内和电脑怎么用
+
+- **机内用 `LUT01.YF4`**。将文件放进启用了 WonderLantern 照片 LUT 功能的 Nikon Z30 存储卡 `Z30/LUT/` 目录，覆盖旧的同名文件。重新开机后，在扩展菜单的「照片 → 照片 LUT」中选择 01，名称显示为 `Z30/Z50/Zfc to HNCS`。
+- **电脑用 `forPCuse.cube`**。它是 65³ 的 sRGB Gamma LUT，内部名称为 `HNCS`，也是仓库批处理脚本默认使用的版本。拍摄后已经在机内套过 LUT 的 JPEG 可以直接使用，电脑批处理请选相同设置下未经套色的底图。
+
 ### 套用后有什么变化
 
-其实我觉得对比下来差别没有很大。下面是我在这批照片中看到的变化。
+1. **影调更接近正常曝光的底图。** 旧版偏暗的影调已修正，按场景测光即可。拍摄时无需为了套用 LUT 预先补偿 +0.7 EV。
+2. **天空蓝色更纯净。** 从深蓝到亮蓝的过渡更平滑，亮天空的青色更少。
+3. **日光肤色和草木的层次更清楚。** 同一套日光 LUT 可以用于人像和风景。肤色也会随拍摄时的光线和白平衡变化。
 
-1. **影调会暗一点。** 有些场景可以试着给底图增加约 **+0.7 EV**，看看亮部和暗部的层次。曝光本来就合适时，可以直接套用。
-2. **绿色更浓一些，蓝色更干净。** 在我的样片里，有些 Nikon 原图的蓝带一点紫，套完会收一点紫味。
-3. **整体调性略偏蓝。** 在阴影、天空和中性色上，可以留意这种变化是否适合当天的光线。
-
-### 我更在意的三个前期设置
+### 拍摄时的测光和白平衡
 
 原图我就已经挺满意了。曝光、白平衡、光影和构图先到位，LUT 才适合拿来微调。我喜欢的哈苏照片观感，也有很大一部分来自准确的白平衡和恰到好处的暗角。
 
-1. ☝️ **室外白平衡先试「阴天」。** 我的 Nikon 在一些晴天场景里，用「晴天」看起来偏绿。那次用灰卡校准时，得到的晴天参考值大约是 **5755 K、色相 −0.33**，往品红挪一点点。这个数值是当时的校准读数。想存到机内，最好在当前光线下对着灰卡测一次，再保存到 **PRE** 的一个档位。[尼康白平衡与 PRE 说明](https://onlinemanual.nikonimglib.com/z30/zh-cn/07-02.html)
-2. ✌️ **大光比时试试动态 D-Lighting。** 天空、白云和背光地面同框时，可以从低或标准开始，看看阴影层次有没有改善，同时检查白云高光。它会改变 JPEG 的底图影调，比较 LUT 前后时请用同一张底图。[尼康静态照片说明](https://onlinemanual.nikonimglib.com/z30/zh-cn/07-02.html)
-3. 👌 **用 WonderLantern 取景时，先关 LUT 预览测光和定白平衡。** @cacl2 的 WonderLantern 用硬件拟合实时预览效果。我的用法是先关掉预览，确认曝光和白平衡后再打开，看风格是否合适。[WonderLantern Z30 v0.7.0 发布说明](https://github.com/WonderLantern/wonder-lantern-z30/releases/tag/v0.7.0)
+1. **推荐「亮部重点测光」（高光保护）。** 在 Nikon Z30 的照片 `i` 菜单中进入「测光」，选择「亮部重点测光」。拍白云、水面反光和浅色衣物时，这个模式会优先保留亮部细节。背光人像则一起确认脸部曝光。[尼康 Z30 测光说明](https://onlinemanual.nikonimglib.com/z30/zh-cn/07-02.html)
+2. **室外白平衡先试「阴天」。** 我的 Nikon 在一些晴天场景里，用「晴天」看起来偏绿。那次用灰卡校准时，得到的晴天参考值大约是 **5755 K、色相 −0.33**，往品红挪一点点。这个数值是当时的校准读数。想存到机内，最好在当前光线下对着灰卡测一次，再保存到 **PRE** 的一个档位。[尼康白平衡与 PRE 说明](https://onlinemanual.nikonimglib.com/z30/zh-cn/07-02.html)
+3. **大光比时试试动态 D-Lighting。** 天空、白云和背光地面同框时，可以从低或标准开始，看看阴影层次有没有改善，同时检查白云高光。它会改变 JPEG 的底图影调，比较 LUT 前后时请用同一张底图。[尼康静态照片说明](https://onlinemanual.nikonimglib.com/z30/zh-cn/07-02.html)
+4. **用 WonderLantern 取景时，先关 LUT 预览测光和定白平衡。** @cacl2 的 WonderLantern 用硬件拟合实时预览效果。我的用法是先关掉预览，确认曝光和白平衡后再打开，看风格是否合适。[WonderLantern Z30 v0.7.0 发布说明](https://github.com/WonderLantern/wonder-lantern-z30/releases/tag/v0.7.0)
 
 ## z30/z50/zfc to HNCS 暗光版
 
-这套 LUT 用暗光样片拟合，适合成片里带有暖黄色照明的场景，例如黄灯下的室内或夜间街景。按白平衡设定后画面里的光线颜色选用。底图沿用上面的标准优化校准设置，LUT 的输入和输出都是 sRGB Gamma。
+二号 LUT 用暖黄色光源下的暗光样片拟合，例如黄灯下的室内或夜间街景。当前版本有色彩过渡问题，**暂不建议使用**。仓库保留这些文件供复现和测试，使用时仍以标准优化校准的 sRGB Gamma 图像作为底图。
 
 - **机内用 `.YF4`**。把暗光版 `LUT02.YF4` 放进 Z30 存储卡的 `Z30/LUT/`，重启后在 Photo LUT 里选 **02**，机内名称为 `HNCS Low Light`。
 - **电脑用 `.cube`**。用 `--lut` 指定暗光版的文件。
 
 ```bash
 python apply_lut.py "/你的照片文件夹/Nikon 原图" \
-  --lut "luts/nikon-z30-z50-zfc-hasselblad-low-light/forPCuse.cube"
+  --lut "luts/nikon-z30-z50-zfc-hasselblad-yelowLow-light/forPCuse.cube"
 ```
 
 ## 批量套用到一整个文件夹
