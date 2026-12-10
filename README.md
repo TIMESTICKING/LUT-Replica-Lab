@@ -13,9 +13,9 @@
 
 ## LUT 列表
 
-| LUT | 机内使用 | 电脑端 Python 批处理 | 适合的底图 | 输入和输出色彩空间 |
+| LUT | 机内使用 | 电脑端 | 适合的底图 | 输入和输出色彩空间 |
 | --- | --- | --- | --- | --- |
-| z30/z50/zfc to HNCS | [LUT01.YF4](luts/nikon-z30-z50-zfc-hasselblad/LUT01.YF4)，用于装有 WonderLantern 的 Nikon Z30 | [forPCuse.cube](luts/nikon-z30-z50-zfc-hasselblad/forPCuse.cube)，供 `apply_lut.py` 读取 | Nikon Z30、Z50、Z fc 以标准风格拍摄的日光人像与风景 | sRGB Gamma → sRGB Gamma |
+| z30/z50/zfc to HNCS | [LUT01.YF4](luts/nikon-z30-z50-zfc-hasselblad/LUT01.YF4)，用于装有 WonderLantern 的 Nikon Z30 | [forPCuse.cube](luts/nikon-z30-z50-zfc-hasselblad/forPCuse.cube)（Python 批处理）<br>[HNCS_ACR_64.cube](luts/nikon-z30-z50-zfc-hasselblad/HNCS_ACR_64.cube)（Adobe Camera Raw） | Nikon Z30、Z50、Z fc 以标准风格拍摄的日光人像与风景 | sRGB Gamma → sRGB Gamma |
 | z30/z50/zfc to HNCS 暗光版 | [LUT02.YF4](luts/nikon-z30-z50-zfc-hasselblad-yelowLow-light/LUT02.YF4)，用于装有 WonderLantern 的 Nikon Z30 | [forPCuse.cube](luts/nikon-z30-z50-zfc-hasselblad-yelowLow-light/forPCuse.cube)，供 `apply_lut.py` 读取 | Nikon Z30、Z50、Z fc 的暖黄光暗光场景，**暂不建议使用** | sRGB Gamma → sRGB Gamma |
 
 ## z30/z50/zfc to HNCS
@@ -37,6 +37,13 @@
 
 - **机内用 `LUT01.YF4`**。将文件放进启用了 WonderLantern 照片 LUT 功能的 Nikon Z30 存储卡 `Z30/LUT/` 目录，覆盖旧的同名文件。重新开机后，在扩展菜单的「照片 → 照片 LUT」中选择 01，名称显示为 `Z30/Z50/Zfc to HNCS`。
 - **电脑用 `forPCuse.cube`**。它是 65³ 的 sRGB Gamma LUT，内部名称为 `HNCS`，也是仓库批处理脚本默认使用的版本。拍摄后已经在机内套过 LUT 的 JPEG 可以直接使用，电脑批处理请选相同设置下未经套色的底图。
+
+### 在 Adobe Camera Raw 中使用
+
+下载 [HNCS_ACR_64.cube](luts/nikon-z30-z50-zfc-hasselblad/HNCS_ACR_64.cube)。它是从日光版重新采样的 **64 × 64 × 64（64³）** LUT，输入和输出都是 sRGB Gamma，适用于 Adobe Camera Raw 19.0 及更新版本的「应用 LUT」功能。[Adobe Camera Raw LUT 导入说明](https://helpx.adobe.com/cn/camera-raw/desktop/edit-and-enhance-images/tone-and-color/apply-luts-to-photos-in-camera-raw.html)
+
+1. **NEF 建议先选 Camera Standard（相机标准）配置文件。** 在「配置文件 → 浏览 → 相机匹配（Camera Matching）」中选择 Camera Standard。日光 HNCS 是按尼康标准风格底图拟合的，使用这个配置文件能让 RAW 的底色更接近拟合时的底图。JPEG 或 TIFF 则建议使用尼康标准风格输出的 sRGB 文件。[Adobe Camera Raw 配置文件说明](https://helpx.adobe.com/cn/camera-raw/desktop/edit-and-enhance-images/tone-and-color/adjust-color-rendering-camera-camera.html)
+2. 在「编辑 → 颜色分级 → 应用 LUT」里打开下拉菜单，选「选择文件」，导入 `HNCS_ACR_64.cube`，再从列表中选中 HNCS。
 
 ### 套用后有什么变化
 
